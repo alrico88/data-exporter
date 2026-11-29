@@ -1,7 +1,7 @@
 import {Parser} from '@json2csv/plainjs';
 import fileSaver from 'file-saver';
 
-import {legacyFlatten} from './flatten.js';
+import {legacyFlatten} from './flatten.ts';
 
 /**
  * @enum
