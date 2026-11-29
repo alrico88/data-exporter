@@ -1,28 +1,29 @@
-const {saveAs} = require('file-saver');
-const {parse} = require('json2csv');
+import {Parser} from '@json2csv/plainjs';
+import fileSaver from 'file-saver';
+
+import {legacyFlatten} from './flatten.ts';
 
 /**
  * @enum
  * @export
  */
-const MIMES = {
+export const MIMES = {
   csv: 'text/csv;charset=utf-8',
   json: 'text/json;charset=utf-8',
   txt: 'text/plain',
   rtf: 'application/rtf',
-};
+} as const;
 
 /**
  * @enum
  * @export
  */
-// eslint-disable-next-line no-unused-vars
-const EXTENSIONS = {
+export const EXTENSIONS = {
   csv: 'csv',
   json: 'json',
   txt: 'txt',
   rtf: 'rtf',
-};
+} as const;
 
 /**
  * Exporter class
@@ -30,7 +31,20 @@ const EXTENSIONS = {
  * @export
  * @class Exporter
  */
-class Exporter {
+export class Exporter {
+  static MIMES = MIMES;
+
+  static EXTENSIONS = EXTENSIONS;
+
+  data: any;
+
+  mimeType: string;
+
+  filename: string;
+
+  extension: string;
+
+  fullFilename: string;
 
   /**
    *Creates an instance of Exporter.
@@ -40,7 +54,7 @@ class Exporter {
    * @param {string} mimeType MIME expresssion. Use the MIMES enum as helper
    * @memberof Exporter
    */
-  constructor(data, filename, extension, mimeType) {
+  constructor(data: any, filename: string, extension: string, mimeType: string) {
     this.data = data;
     this.mimeType = mimeType;
     this.filename = filename;
@@ -56,11 +70,11 @@ class Exporter {
    * @returns {string} String representation of a CSV
    * @memberof Exporter
    */
-  static convertJSONToCsv(json) {
-    return parse(json, {
-      flatten: true,
+  static convertJSONToCsv(json: object | object[]): string {
+    return new Parser({
       delimiter: ';',
-    });
+      transforms: [legacyFlatten],
+    }).parse(json);
   }
 
   /**
@@ -72,9 +86,8 @@ class Exporter {
    * @returns {string} Stringified JSON
    * @memberof Exporter
    */
-  static stringifyJSON(json, pretty = false) {
-    const args = pretty === true ? [json, null, 2] : [json];
-    return JSON.stringify(...args);
+  static stringifyJSON(json: any, pretty = false): string {
+    return pretty === true ? JSON.stringify(json, null, 2) : JSON.stringify(json);
   }
 
   /**
@@ -84,7 +97,7 @@ class Exporter {
    * @returns {Blob}
    * @memberof Exporter
    */
-  generateBlob() {
+  generateBlob(): Blob {
     return new Blob([this.data], {
       type: this.mimeType,
     });
@@ -95,9 +108,9 @@ class Exporter {
    *
    * @memberof Exporter
    */
-  save() {
+  save(): void {
     const blob = this.generateBlob();
-    saveAs(blob, this.fullFilename);
+    fileSaver.saveAs(blob, this.fullFilename);
   }
 
   /**
@@ -107,7 +120,7 @@ class Exporter {
    * @param {boolean} [pretty=false] Whether the output should be nicely displayed instead of one line
    * @memberof Exporter
    */
-  saveJSON(pretty = false) {
+  saveJSON(pretty = false): void {
     this.data = Exporter.stringifyJSON(this.data, pretty);
     this.save();
   }
@@ -118,12 +131,10 @@ class Exporter {
    *
    * @memberof Exporter
    */
-  saveCSV() {
+  saveCSV(): void {
     this.data = Exporter.convertJSONToCsv(this.data);
     this.save();
   }
 }
 
-module.exports = Exporter;
-module.exports.MIMES = MIMES;
-module.exports.EXTENSIONS = EXTENSIONS;
+export default Exporter;

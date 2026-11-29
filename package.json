@@ -2,27 +2,66 @@
   "name": "data-exporter",
   "version": "2.1.0",
   "description": "Allows to save any content to disk, as JSON, CSV or any other desired format, from the browser",
-  "main": "index.js",
-  "author": "Alberto Rico",
-  "license": "MIT",
-  "private": false,
   "keywords": [
-    "json",
-    "csv",
     "blob",
     "browser",
+    "csv",
     "download",
-    "file"
+    "file",
+    "json"
   ],
+  "homepage": "https://github.com/alrico88/data-exporter#readme",
+  "bugs": {
+    "url": "https://github.com/alrico88/data-exporter/issues"
+  },
+  "license": "MIT",
+  "author": "Alberto Rico",
   "repository": {
     "type": "git",
-    "url": "git://github.com/alrico88/data-exporter.git"
+    "url": "git+https://github.com/alrico88/data-exporter.git"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.cts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "vp pack",
+    "dev": "vp pack --watch",
+    "test": "vp test",
+    "coverage": "vp test run --coverage",
+    "check": "vp check",
+    "prepublishOnly": "vp run build",
+    "prepare": "vp config"
   },
   "dependencies": {
-    "file-saver": "^2.0.0",
-    "json2csv": "^4.3.2"
+    "@json2csv/plainjs": "^7.0.8",
+    "file-saver": "^2.0.5"
   },
   "devDependencies": {
-    "eslint": "^5.12.0"
-  }
+    "@types/file-saver": "^2.0.7",
+    "@types/node": "^26.6.11",
+    "@typescript/native-preview": "7.0.0-dev.20260707.2",
+    "@vitest/coverage-v8": "5.1.1",
+    "typescript": "^6.0.3",
+    "vite-plus": "1.8.0",
+    "vitest": "5.1.1"
+  },
+  "overrides": {
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001",
+    "vitest": "5.1.1"
+  },
+  "packageManager": "bun@1.4.5"
 }

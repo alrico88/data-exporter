@@ -1,3 +1,32 @@
+# data-exporter
+
+Allows to save any content to disk, as JSON, CSV or any other desired format, from the browser
+
+## Installation
+
+`npm i data-exporter`
+
+## Usage
+
+This package is ESM-only.
+
+```javascript
+import Exporter, {EXTENSIONS, MIMES} from 'data-exporter';
+
+// Save an array of objects as a CSV file (nested objects are flattened with dot notation)
+new Exporter(
+  [{name: 'Ana', address: {city: 'Madrid'}}],
+  'people',
+  EXTENSIONS.csv,
+  MIMES.csv,
+).saveCSV();
+
+// Save any data as pretty-printed JSON
+new Exporter({a: 1}, 'data', EXTENSIONS.json, MIMES.json).saveJSON(true);
+```
+
+## API
+
 ## Classes
 
 <dl>
