@@ -1,0 +1,13 @@
+{
+  "flat": "\"a\";\"b\"\n1;\"x\"\n2;\"y\"",
+  "single": "\"name\";\"age\"\n\"Alice\";30",
+  "nested": "\"id\";\"user.name\";\"user.address.city\";\"user.address.zip\"\n1;\"Bob\";\"Madrid\";\"28001\"\n2;\"Eve\";\"Paris\";",
+  "arrays": "\"id\";\"tags\";\"list\"\n1;\"[\"\"a\"\",\"\"b\"\"]\";\"[{\"\"x\"\":1}]\"",
+  "quotes": "\"text\";\"semi\";\"comma\";\"nl\"\n\"He said \"\"hi\"\"\";\"a;b\";\"a,b\";\"line1\nline2\"",
+  "missing": "\"a\";\"b\";\"c\"\n1;2;\n3;;\n;;4",
+  "types": "\"t\";\"f\";\"n\";\"u\";\"z\";\"neg\";\"s\";\"d\"\ntrue;false;;;0;-1.5;\"\";\"1970-01-01T00:00:00.000Z\"",
+  "unicode": "\"name\";\"emoji\";\"jp\"\n\"José\";\"😀\";\"日本\"",
+  "emptyObj": "\"a\";\"b\"\n\"{}\";\"[]\"",
+  "numStrKeys": "\"1\";\"key with space\"\n\"one\";\"v\"",
+  "emptyObject": ""
+}
