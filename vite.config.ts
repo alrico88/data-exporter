@@ -5,6 +5,7 @@ export default defineConfig({
     '*': 'vp check --fix',
   },
   pack: {
+    format: ['cjs', 'esm'],
     dts: {
       generator: 'tsgo',
     },
